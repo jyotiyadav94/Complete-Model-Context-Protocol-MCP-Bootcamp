@@ -3,9 +3,15 @@ name = "mcp-client"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
-dependencies = [
-    "google-genai>=1.16.1",
-    "mcp>=1.9.0",
-    "python-dotenv>=1.1.0",
+authors = [
+    { name = "jojoyadav255-pixel", email = "jojoyadav255@gmail.com" }
 ]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+mcp-client = "mcp_client:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
