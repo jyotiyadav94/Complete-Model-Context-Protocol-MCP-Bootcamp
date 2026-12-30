@@ -277,8 +277,6 @@ User --> MCP Host <------------------> LLM
 
 *These notes expand the course screenshots while clarifying the distinction between host, client, server, LLM, and external service providers.*
 
-## 10. Ordered Screenshot Sequence (Bootcamp Images)
-
 
 
 
