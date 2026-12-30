@@ -1,0 +1,19 @@
+[project]
+name = "terminal-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jojoyadav255-pixel", email = "jojoyadav255@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]<2",
+]
+
+[project.scripts]
+terminal-server = "terminal_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
