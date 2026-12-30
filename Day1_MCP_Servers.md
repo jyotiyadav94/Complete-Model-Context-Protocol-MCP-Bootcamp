@@ -224,6 +224,8 @@ A client can request the list of tools using the JSON-RPC method `tools/list`. I
                 Code repository    RAG database
 ```
 
+![Host with MCP client connected to multiple MCP servers and local/remote data sources](images/mcp-host-multi-server-diagram.png)
+
 Other MCP servers might connect to ordinary APIs or an enterprise search service. These back-end systems are **not automatically MCP servers**: an MCP server provides the MCP-facing interface to them.
 
 ### What can an MCP server expose?
@@ -276,6 +278,36 @@ User --> MCP Host <------------------> LLM
 - **Security:** Limit tool permissions, validate inputs, and require appropriate authorization for sensitive actions.
 
 *These notes expand the course screenshots while clarifying the distinction between host, client, server, LLM, and external service providers.*
+
+## 10. Getting Started with Smithery AI
+
+**Smithery AI** is a marketplace/catalog for MCP servers. It helps you discover ready-made integrations you can connect to MCP-capable hosts.
+
+From the screenshot, key observations:
+- Servers are grouped into categories such as **Featured**, **Popular**, and **Web Search**.
+- Each card shows a server name, provider/owner, short description, and usage/popularity count.
+- Some servers are marked **Remote** and some **Local**, indicating where the server runs.
+- Examples shown include GitHub, Slack, Supabase, Exa Search, Redis, and DuckDuckGo search servers.
+
+### Why this matters for MCP learning
+
+- It shows the MCP ecosystem is modular: you can pick servers based on your workflow.
+- You can combine multiple servers in one host (for example: GitHub + Search + Database).
+- It reinforces the host/client/server model: Smithery helps you find the **servers**, while your AI app acts as the **host** with MCP **clients**.
+
+### Practical setup flow
+
+1. Choose an MCP server in Smithery based on your use case.
+2. Read its setup instructions (auth requirements, environment variables, scopes/permissions).
+3. Add it to your host configuration (for example, Claude Desktop, Cursor, or another MCP-enabled IDE).
+4. Restart/reload the host and verify the server appears in `tools/list`.
+5. Test with one safe tool call before enabling broader permissions.
+
+### Security notes
+
+- Prefer least-privilege tokens and narrow API scopes.
+- Review what data a server can access before enabling it.
+- Keep secrets in environment variables or a secure secret manager, not in source files.
 
 
 
